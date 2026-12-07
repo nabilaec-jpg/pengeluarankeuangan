@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Finance - Keuangan Pribadi</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">✿</div>
+      <div>
+        <h2>My Finance</h2>
+        <small>Personal Money Tracker</small>
+      </div>
+    </div>
+
+    <div class="menu-label">MENU UTAMA</div>
+    <nav class="navigation">
+      <button class="nav-item active" data-page="dashboard">
+        <span>⌂</span> Dashboard
+      </button>
+      <button class="nav-item" data-page="transaksi">
+        <span>⇄</span> Transaksi
+      </button>
+      <button class="nav-item" data-page="pengeluaran">
+        <span>▤</span> Pengeluaranku
+      </button>
+      <button class="nav-item" data-page="laporan">
+        <span>▥</span> Laporan
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-card">
+        <div class="sparkle">✦</div>
+        <h3>Kelola uangmu!</h3>
+        <p>Catat setiap pemasukan dan pengeluaran agar keuangan tetap teratur.</p>
+      </div>
+      <div class="profile">
+        <div class="avatar">N</div>
+        <div>
+          <strong>My Account</strong>
+          <small>Personal Finance</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <div>
+        <p class="top-subtitle">PERSONAL FINANCE MANAGEMENT</p>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="top-date">
+        <span>◷</span>
+        <span id="todayDate"></span>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+      <div class="welcome-banner">
+        <div>
+          <span class="welcome-tag">✦ FINANCIAL OVERVIEW</span>
+          <h2>Halo, selamat datang! 👋</h2>
+          <p>Yuk, pantau kondisi keuanganmu dan kelola uang dengan lebih bijak.</p>
+        </div>
+        <div class="banner-decoration">♡</div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Ringkasan Keuangan</h2>
+          <p>Informasi keuangan bulan ini</p>
+        </div>
+        <select id="dashboardMonth" class="month-select"></select>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card income-card">
+          <div class="card-top">
+            <span class="card-icon">↗</span>
+            <span class="card-label">Total Pemasukan</span>
+          </div>
+          <h2 id="incomeTotal">Rp0</h2>
+          <p>Uang yang kamu terima</p>
+        </div>
+
+        <div class="summary-card expense-card">
+          <div class="card-top">
+            <span class="card-icon">↘</span>
+            <span class="card-label">Total Pengeluaran</span>
+          </div>
+          <h2 id="expenseTotal">Rp0</h2>
+          <p>Uang yang kamu keluarkan</p>
+        </div>
+
+        <div class="summary-card balance-card">
+          <div class="card-top">
+            <span class="card-icon">◈</span>
+            <span class="card-label">Sisa Uang</span>
+          </div>
+          <h2 id="balanceTotal">Rp0</h2>
+          <p>Sisa pemasukan bulan ini</p>
+        </div>
+
+        <div class="summary-card saving-card">
+          <div class="card-top">
+            <span class="card-icon">♡</span>
+            <span class="card-label">Total Tabungan</span>
+          </div>
+          <h2 id="savingTotal">Rp.0</h2>
+          <p>Tabungan awal + sisa uang</p>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="panel chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Grafik Keuangan</h3>
+              <p>Perbandingan pemasukan dan pengeluaran</p>
+            </div>
+            <span class="panel-badge">6 Bulan</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="financeChart"></canvas>
+          </div>
+        </div>
+
+        <div class="panel savings-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Ringkasan Tabungan</h3>
+              <p>Perkembangan tabunganmu</p>
+            </div>
+            <span class="saving-heart">♡</span>
+          </div>
+          <div class="saving-illustration">💰</div>
+          <p class="saving-caption">Tabungan Akhir</p>
+          <h2 id="savingBig">Rp462000</h2>
+          <div class="saving-detail">
+            <span>Tabungan awal</span>
+            <strong id="savingStart">Rp400.000/strong>
+          </div>
+          <div class="saving-detail">
+            <span>Penambahan</span>
+            <strong id="savingAddition">Rp0</strong>
+          </div>
+          <div class="saving-progress">
+            <div id="savingProgress"></div>
+          </div>
+          <small class="progress-caption">Perkembangan tabungan</small>
+        </div>
+      </div>
+
+      <div class="panel recent-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Transaksi Terbaru</h3>
+            <p>Daftar aktivitas keuanganmu</p>
+          </div>
+          <button class="text-button" data-goto="transaksi">Lihat semua →</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Transaksi</th>
+                <th>Kategori</th>
+                <th>Tanggal</th>
+                <th>Jumlah</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSAKSI -->
+    <section class="page" id="transaksi">
+      <div class="section-heading">
+        <div>
+          <h2>Semua Transaksi</h2>
+          <p>Kelola pemasukan dan pengeluaranmu</p>
+        </div>
+        <button class="primary-button" id="openModal">＋ Tambah Transaksi</button>
+      </div>
+
+      <div class="filter-row">
+        <input type="search" id="searchTransaction" placeholder="⌕ Cari transaksi...">
+        <select id="transactionMonth" class="month-select"></select>
+        <select id="transactionType">
+          <option value="all">Semua jenis</option>
+          <option value="income">Pemasukan</option>
+          <option value="expense">Pengeluaran</option>
+        </select>
+      </div>
+
+      <div class="panel">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Transaksi</th>
+                <th>Kategori</th>
+                <th>Tanggal</th>
+                <th>Jumlah</th>
+                <th>Jenis</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="transactionTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGELUARANKU -->
+    <section class="page" id="pengeluaran">
+      <div class="expense-intro">
+        <div>
+          <span class="welcome-tag">MY EXPENSES ✦</span>
+          <h2>Pengeluaranku</h2>
+          <p>Berikut adalah rincian uang yang telah dikeluarkan selama satu bulan.</p>
+        </div>
+        <div class="expense-intro-icon">🛍️</div>
+      </div>
+
+      <div class="expense-highlight">
+        <div>
+          <span>Total Pengeluaran Bulanan</span>
+          <h2 id="expensePageTotal">Rp0</h2>
+          <small>Seluruh pengeluaran yang tercatat</small>
+        </div>
+        <div class="expense-highlight-icon">↘</div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Rincian Pengeluaran</h2>
+          <p>Daftar kebutuhan dan pengeluaran bulanan</p>
+        </div>
+        <span class="panel-badge" id="expenseCount">0 Transaksi</span>
+      </div>
+
+      <div class="expense-list" id="expenseList"></div>
+
+      <div class="panel total-box">
+        <div>
+          <span>Total seluruh pengeluaran</span>
+          <small>Jumlah dari semua kategori</small>
+        </div>
+        <h2 id="expenseBottomTotal">Rp0</h2>
+      </div>
+    </section>
+
+    <!-- LAPORAN -->
+    <section class="page" id="laporan">
+      <div class="section-heading">
+        <div>
+          <h2>Laporan Keuangan</h2>
+          <p>Rekapitulasi keuangan bulananmu</p>
+        </div>
+        <button class="primary-button" id="printReport">⇩ Cetak Laporan</button>
+      </div>
+
+      <div class="report-summary">
+        <div class="report-card">
+          <span>Pemasukan</span>
+          <h2 id="reportIncome">Rp0</h2>
+        </div>
+        <div class="report-card">
+          <span>Pengeluaran</span>
+          <h2 id="reportExpense">Rp0</h2>
+        </div>
+        <div class="report-card">
+          <span>Sisa Uang</span>
+          <h2 id="reportBalance">Rp0</h2>
+        </div>
+      </div>
+
+      <div class="panel report-panel">
+        <h3>Rincian Laporan Bulanan</h3>
+        <div class="report-line">
+          <span>Saldo tabungan awal</span>
+          <strong id="reportSavingStart">Rp0</strong>
+        </div>
+        <div class="report-line">
+          <span>Total pemasukan</span>
+          <strong id="reportIncomeLine">Rp0</strong>
+        </div>
+        <div class="report-line">
+          <span>Total pengeluaran</span>
+          <strong id="reportExpenseLine">Rp0</strong>
+        </div>
+        <div class="report-line">
+          <span>Sisa pemasukan</span>
+          <strong id="reportRemaining">Rp0</strong>
+        </div>
+        <div class="report-line final-line">
+          <span>Saldo tabungan akhir</span>
+          <strong id="reportSavingEnd">Rp0</strong>
+        </div>
+      </div>
+
+      <div class="panel report-panel">
+        <h3>Kesimpulan Keuangan</h3>
+        <div class="conclusion">
+          <div class="conclusion-icon">✦</div>
+          <p id="conclusionText"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Made with ♡ | My Finance Personal Dashboard
+    </footer>
+  </main>
+</div>
+
+<!-- MODAL TAMBAH TRANSAKSI -->
+<div class="modal-overlay" id="transactionModal">
+  <div class="modal">
+    <div class="modal-heading">
+      <div>
+        <h2>Tambah Transaksi</h2>
+        <p>Masukkan catatan keuangan baru</p>
+      </div>
+      <button id="closeModal" class="close-button">×</button>
+    </div>
+
+    <form id="transactionForm">
+      <label>Nama transaksi</label>
+      <input type="text" id="transactionName" placeholder="Contoh: Membeli buku" required>
+
+      <label>Jenis transaksi</label>
+      <select id="newType">
+        <option value="expense">Pengeluaran</option>
+        <option value="income">Pemasukan</option>
+      </select>
+
+      <label>Kategori</label>
+      <input type="text" id="newCategory" placeholder="Contoh: Kebutuhan" required>
+
+      <label>Jumlah uang (Rp)</label>
+      <input type="number" id="newAmount" min="1" placeholder="Contoh: 50000" required>
+
+      <label>Tanggal</label>
+      <input type="date" id="newDate" required>
+
+      <button type="submit" class="primary-button full-button">Simpan Transaksi</button>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
